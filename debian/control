@@ -1,0 +1,31 @@
+Source: atoll
+Maintainer: Mahan Nasseri <mahisokhary@gmai.com>
+Section: misc
+Priority: optional
+Build-Depends:
+	debhelper-compat (= 13),
+	qt6-base-dev,
+	qt6-declarative-dev,
+	libqt6svg6-dev,
+	libx11-dev,
+	libxfixes-dev,
+	libssl-dev,
+	cmake,
+	ninja-build,
+	gcc,
+	pkg-config,
+	layer-shell-qt,
+Standards-Version: 4.7.4.1
+Vcs-Browser: https://github.com/Mahisokhary/atoll-debian
+Vcs-Git: https://github.com/Mahisokhary/atoll.git
+Homepage: https://github.com/ahbandegan/atoll
+Rules-Requires-Root: no
+
+Package: atoll
+Architecture: any
+Description: Native cross-platform Dynamic Island & Desktop HUD built with C++20 and Qt 6/QML
+Built-Using: ${misc:Built-Using}
+Depends:
+	${shlibs:Depends},
+	${misc:Depends},
+

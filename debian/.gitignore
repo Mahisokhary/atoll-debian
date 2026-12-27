@@ -1,0 +1,9 @@
+.*
+build/
+atoll.substvars
+files
+debhelper-build-stamp
+atoll/
+
+!.gitignore
+
