@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(Atoll VERSION 0.1.0 LANGUAGES CXX)
+project(Atoll VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -78,6 +78,7 @@ set(ATOLL_CORE_SOURCES
 set(ATOLL_PLATFORM_SOURCES)
 if(WIN32)
     list(APPEND ATOLL_PLATFORM_SOURCES
+        packaging/windows/atoll.rc
         src/platform/windows/WinPlatformWindow.h
         src/platform/windows/WinPlatformWindow.cpp
         src/platform/windows/WinFullscreenDetector.h
@@ -201,10 +202,29 @@ if(UNIX AND NOT APPLE)
     install(FILES packaging/atoll.desktop
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications
     )
+    install(FILES packaging/atoll.desktop
+        DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/autostart
+    )
     install(FILES assets/atoll.svg
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/scalable/apps
     )
     install(FILES LICENSE THIRD_PARTY_NOTICES.md
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/licenses/atoll
     )
+endif()
+
+option(ATOLL_BUILD_TESTS "Build Atoll unit tests" ON)
+if(ATOLL_BUILD_TESTS)
+    find_package(Qt6 QUIET COMPONENTS Test)
+    if(Qt6Test_FOUND)
+        enable_testing()
+        qt_add_executable(test_autostart
+            tests/test_autostart.cpp
+            src/core/SettingsManager.h
+            src/core/SettingsManager.cpp
+        )
+        target_include_directories(test_autostart PRIVATE "${ATOLL_SRC_DIR}")
+        target_link_libraries(test_autostart PRIVATE Qt6::Core Qt6::Test)
+        add_test(NAME autostart COMMAND test_autostart)
+    endif()
 endif()
